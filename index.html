@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issa Alexandre Tagro — Halo, a Windows AI agent harness</title>
+<meta name="description" content="Halo is Issa Alexandre Tagro’s flagship: a Windows desktop AI agent harness for every AI subscription. Also Overlink, Pocket LLM and Homing, with demo videos.">
+<meta property="og:title" content="Issa Alexandre Tagro — Halo, a Windows AI agent harness">
+<meta property="og:description" content="Halo, a Windows desktop AI agent harness, is the flagship. Also Overlink and Pocket LLM. Demo videos inside.">
+<meta property="og:image" content="img/2128192940057235500.jpg">
+<style>
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#0b0c0f;--panel:#14161b;--line:#23262e;--text:#eceef2;--mute:#9aa1ad;--acc:#8ab4ff;--acc2:#b69cff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(11,12,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav strong{font-weight:650}
+.nav nav a{color:var(--mute);margin-left:22px;font-size:14px}.nav nav a:hover{color:var(--text);text-decoration:none}
+.hero{padding:88px 0 56px;background:radial-gradient(900px 400px at 75% -10%,rgba(138,180,255,.16),transparent),radial-gradient(700px 360px at 10% 0,rgba(182,156,255,.10),transparent)}
+.tag{display:inline-block;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:4px 12px;margin-bottom:22px}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.05;margin:0 0 20px;letter-spacing:-.025em;font-weight:700}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(18px,2.2vw,21px);color:#c8ccd4;max-width:700px;margin:0 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;border:1px solid var(--line);color:var(--text);font-weight:550;font-size:15px}
+.btn.pri{background:var(--text);color:#0b0c0f;border-color:var(--text)}.btn:hover{text-decoration:none;filter:brightness(1.12)}
+.hero-video{margin-top:48px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000}
+.hero-video video{display:block;width:100%;height:auto;aspect-ratio:1212/720;background:#000}
+.hero-cap{padding:12px 16px;font-size:14px;color:var(--mute);background:var(--panel);border-top:1px solid var(--line)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,3.6vw,38px);margin:0 0 10px;letter-spacing:-.02em}
+.sec-lead{color:var(--mute);max-width:720px;margin:0 0 36px}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:1px solid var(--line)}
+.card.flagship{grid-column:1/-1;flex-direction:row;align-items:center}
+.card.flagship img{width:46%;max-width:560px;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center 60%;border-bottom:none;border-right:1px solid var(--line);flex-shrink:0;align-self:center}
+@media(max-width:820px){.card.flagship{flex-direction:column}.card.flagship img{width:100%;max-width:none;border-right:none;border-bottom:1px solid var(--line)}}
+.cbody{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.status{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.card h3{margin:0;font-size:24px;letter-spacing:-.01em}
+.card p{margin:0;color:#c8ccd4}
+.card ul{margin:0;padding-left:18px;color:#c8ccd4}.card li{margin:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.chips span{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.links{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;padding-top:4px}
+.halo{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:start;margin-bottom:44px}
+@media(max-width:820px){.halo{grid-template-columns:1fr}}
+.halo ul{padding-left:20px;color:#c8ccd4}.halo li{margin:8px 0}
+.callout{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:16px 18px;color:#c8ccd4;margin:20px 0 0}
+.vgrid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.vcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.vcard video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:contain}
+.vbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px}
+.vbody h3{margin:0;font-size:17px}
+.vsub{margin:0;color:var(--mute);font-size:14px}
+blockquote{margin:8px 0;padding:0 0 0 12px;border-left:2px solid var(--line);color:#bfc4cd;font-size:14px}
+.vmeta{margin:0;font-size:13px;color:var(--mute)}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.facts li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
+.facts b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:550}
+.contact-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.contact-grid a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;color:var(--text)}
+.contact-grid a span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.contact-grid a:hover{border-color:var(--acc);text-decoration:none}
+footer{padding:36px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <strong>Issa Alexandre Tagro</strong>
+  <nav><a href="#halo">Halo</a><a href="#projects">Projects</a><a href="#videos">Videos</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <span class="tag">Application · CSEE × OpenAI “Make It Exist” · Munich, Dec 11–13, 2026</span>
+  <h1>I’m building <em>Halo</em> — one canvas for every AI subscription.</h1>
+  <p class="lead"><b>Halo</b> is my flagship: a Windows desktop app, and the company I want to build. It works with every AI subscription — Claude, Codex and more — and keeps all work on one canvas, so sessions are never lost. I’m Issa Alexandre Tagro, a freelance AI-agent and automation developer in Esslingen, Germany.</p>
+  <div class="btns">
+    <a class="btn pri" href="#halo">About Halo</a>
+    <a class="btn" href="#videos">Watch the demos</a>
+    <a class="btn" href="#contact">Get in touch</a>
+  </div>
+  <div class="hero-video">
+    <video controls preload="metadata" playsinline poster="img/2128192940057235500.jpg" src="videos/2128192940057235500.mp4"></video>
+    <div class="hero-cap">Halo, in my own words (52 s) · <a href="https://x.com/i/status/2128192940057235500" target="_blank" rel="noopener">original post on X ↗</a></div>
+  </div>
+</div></div>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="sec-lead">Halo is the flagship. The rest is related work: Overlink, Pocket LLM, and earlier builds.</p>
+  <div class="grid g2">
+
+    <article class="card flagship">
+      <img src="img/2127123593242792230.jpg" alt="Halo desktop app: a chat card on the main canvas" loading="lazy">
+      <div class="cbody">
+        <span class="status">Windows app, installer built, public release coming</span>
+        <h3>Halo</h3>
+        <p>My main project, and the company I want to build. Halo is a Windows desktop app: an AI agent harness that works with every AI subscription (Claude, Codex and more) and keeps all work on one canvas, so sessions are never lost.</p>
+        <ul>
+          <li>A kernel and frame layer under the canvas</li>
+          <li>A guided first-run tour</li>
+          <li>A 7-step ontology, in progress</li>
+          <li>A one-command build produces the installer, Halo-Setup.exe</li>
+        </ul>
+        <div class="chips"><span>Windows</span><span>Claude</span><span>Codex</span><span>Agent harness</span></div>
+        <div class="links"><a href="#halo">How it works ↓</a><a href="#videos">Demo videos ↓</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="img/overlink.jpg" alt="Overlink activity view on a laptop" loading="lazy">
+      <div class="cbody">
+        <span class="status">Private beta soon · in daily use in-house</span>
+        <h3>Overlink</h3>
+        <p>Connects an AI assistant to the Windows computers you work on. ChatGPT gets tools to inspect projects, edit files, run checks, drive a browser and use desktop apps on paired PCs, and results come back into the conversation.</p>
+        <ul>
+          <li>Guarded edits with file-hash preconditions and backups</li>
+          <li>Many PCs on one link; move a task to another PC</li>
+          <li>Every action logged in plain words; risky steps wait for your OK</li>
+        </ul>
+        <div class="chips"><span>MCP</span><span>ChatGPT</span><span>Windows</span><span>Relay + local launcher</span></div>
+        <div class="links"><a href="https://www.overlinkapp.com" target="_blank" rel="noopener">overlinkapp.com ↗</a><a href="https://github.com/useralx01/Overlink-showcase" target="_blank" rel="noopener">Public overview ↗</a><a href="#overlink-films">Films ↓</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="img/pocketlm.jpg" alt="Pocket LLM model library on a laptop" loading="lazy">
+      <div class="cbody">
+        <span class="status">Earlier research project · inactive</span>
+        <h3>Pocket LLM</h3>
+        <p>An experimental local LLM runtime and workbench for Windows: run open-weight models when memory and compute are limited, with no cloud needed.</p>
+        <ul>
+          <li>Three execution paths: direct CPU, GGUF/llama.cpp, FP8 streaming</li>
+          <li>Weights stream from SSD, so models larger than RAM can run</li>
+          <li>Test case: DeepSeek-V3 (671B parameters) on a 16 GB laptop, about 34 s per token. A research runtime, not production.</li>
+        </ul>
+        <div class="chips"><span>Python</span><span>Torch</span><span>C++ kernels</span><span>llama.cpp / GGUF</span><span>FP8</span></div>
+        <div class="links"><a href="https://github.com/useralx01/PocketLM" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="img/homing.jpg" alt="Homing app" loading="lazy">
+      <div class="cbody">
+        <span class="status">Built for the PayPal AI Hackathon</span>
+        <h3>Homing</h3>
+        <p>Sell something from one photo: AI writes the listing and finds buyers already looking, and the buyer pays with PayPal in one tap. Sign-in, payment, shipping label and tracking all work end to end.</p>
+        <div class="chips"><span>Node.js</span><span>Google Gemini</span><span>PayPal Orders &amp; login</span></div>
+        <div class="links"><a href="https://useralx01.github.io/homing/" target="_blank" rel="noopener">Try the app ↗</a><a href="https://useralx01.github.io/homing/video.html" target="_blank" rel="noopener">Film ↗</a><a href="https://github.com/useralx01/homing" target="_blank" rel="noopener">Source ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="cbody">
+        <span class="status">Open source fork · upstream credited</span>
+        <h3>Hermes (Veyra)</h3>
+        <p>A customized distribution of Nous Research’s MIT-licensed Hermes Agent. My additions include PocketLM as a local inference provider, bounded model routing with fallback, and desktop browser, maintenance and Kanban tools. Not an official Nous Research release.</p>
+        <div class="chips"><span>Python</span><span>Local inference</span><span>Model routing</span></div>
+        <div class="links"><a href="https://github.com/useralx01/Hermes" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="cbody">
+        <span class="status">Client work · live demos</span>
+        <h3>Agents &amp; automations for small businesses</h3>
+        <p>Seven working demos (invoices, inbox, enquiry-to-CRM, phone agent, quotes, bookings, Excel shift planning) from my freelance practice in Esslingen and Stuttgart. Each runs as a demo, not as a client project.</p>
+        <div class="links"><a href="https://useralx01.github.io/automation/" target="_blank" rel="noopener">Automation portfolio (German) ↗</a><a href="https://useralx01.github.io/portfolio-new/" target="_blank" rel="noopener">Full studio portfolio ↗</a></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section id="halo"><div class="wrap">
+  <h2>Halo</h2>
+  <p class="sec-lead">My flagship project, and the company I want to build. <span class="status" style="display:inline-block;margin-left:6px;vertical-align:middle">Windows app, installer built, public release coming</span></p>
+  <div class="halo">
+    <div>
+      <p>Halo is a Windows desktop app: an AI agent harness that works with every AI subscription — Claude, Codex and more — and keeps all work on one canvas, so sessions are never lost. It automatically picks the best agent setup and workflow for your task.</p>
+      <ul>
+        <li><b>One canvas.</b> Every chat is a card. All work stays in one place, so sessions are never lost.</li>
+        <li><b>Every subscription.</b> Works with the AI subscriptions you already have, including Claude and Codex.</li>
+        <li><b>Kernel and frame.</b> A kernel and frame layer sit under the canvas.</li>
+        <li><b>Guided first-run tour.</b> New users are walked through how Halo works.</li>
+        <li><b>7-step ontology.</b> A 7-step ontology is in progress.</li>
+        <li><b>Hand-off between models.</b> When one hits its usage limit, the next one takes over mid-task without losing context.</li>
+        <li><b>Discussions.</b> Models debate your plan and share ideas until they reach agreement.</li>
+        <li><b>Proof before “done”.</b> Halo won’t accept “done” without proof, and a second model checks the first one’s work.</li>
+        <li><b>Verified research.</b> In one demo, three AIs researched a question in parallel and every claim had to cite a source. A fourth AI opened every source: 7 held up and 1 didn’t (a confident “90%” the docs never said). It was thrown out before reaching the answer.</li>
+      </ul>
+      <div class="callout">Status: Windows app, installer built, public release coming. A one-command build produces the installer, Halo-Setup.exe. The demo videos below show the app as it works today.</div>
+    </div>
+    <div class="hero-video" style="margin-top:0">
+      <video controls preload="none" playsinline poster="img/2127939142373744807.jpg" src="videos/2127939142373744807.mp4"></video>
+      <div class="hero-cap">Verified research demo (63 s) · <a href="https://x.com/i/status/2127939142373744807" target="_blank" rel="noopener">on X ↗</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="videos"><div class="wrap">
+  <h2>Demo videos</h2>
+  <p class="sec-lead">Every demo video I’ve posted on X about my own work, newest first. Each links to the original post.</p>
+  <div class="vgrid">
+<article class="vcard">
+  <video controls preload="none" playsinline poster="img/2128192940057235500.jpg" src="videos/2128192940057235500.mp4"></video>
+  <div class="vbody">
+    <h3>Halo in one minute</h3>
+    <p class="vsub">The canvas, multiple AI subscriptions, automatic workflow choice.</p>
+    <blockquote>I’m building Halo, an AI harness that keeps all your chats on one canvas, connects agents from different AI subscriptions and automatically picks the best agent setup and workflow for your task.</blockquote>
+    <p class="vmeta">Dec 2, 2026 · 0:52 · <a href="https://x.com/i/status/2128192940057235500" target="_blank" rel="noopener">View post on X ↗</a></p>
+  </div>
+</article>
+<article class="vcard">
+  <video controls preload="none" playsinline poster="img/2128195689369014594.jpg" src="videos/2128195689369014594.mp4"></video>
+  <div class="vbody">
+    <h3>Switch models without losing context</h3>
+    <p class="vsub">Out of usage on one model? Continue on the next one, no copy and paste.</p>
+    <blockquote>When you out of usage on one model you can just switch and continue on your next one without losing context or having to copy and paste</blockquote>
+    <p class="vmeta">Dec 2, 2026 · 0:43 · <a href="https://x.com/i/status/2128195689369014594" target="_blank" rel="noopener">View post on X ↗</a></p>
+  </div>
+</article>
+<article class="vcard">
+  <video controls preload="none" playsinline poster="img/2128201518390386947.jpg" src="videos/2128201518390386947.mp4"></video>
+  <div class="vbody">
+    <h3>Attack your own app before shipping</h3>
+    <p class="vsub">Shown in the Halo app.</p>
+    <blockquote>Attack your own app before shipping to make sure it’s save</blockquote>
+    <p class="vmeta">Dec 2, 2026 · 0:38 · <a href="https://x.com/i/status/2128201518390386947" target="_blank" rel="noopener">View post on X ↗</a></p>
+  </div>
+</article>
+<article class="vcard">
+  <video controls preload="none" playsinline poster="img/2127939142373744807.jpg" src="videos/2127939142373744807.mp4"></video>
+  <div class="vbody">
+    <h3>Verified research</h3>
+    <p class="vsub">Three AIs research in parallel, a fourth opens every source.</p>
+    <blockquote>asked one question, 3 different AIs researched it in parallel. every claim had to carry its source.<br><br>then a 4th AI opened every single source. 7 held up. 1 didn&#x27;t: a confident &quot;90%&quot; that the docs never said.<br><br>thrown out before it hit the answer. that&#x27;s halo.</blockquote>
+    <p class="vmeta">Dec 2, 2026 · 1:03 · <a href="https://x.com/i/status/2127939142373744807" target="_blank" rel="noopener">View post on X ↗</a></p>
+  </div>
+</article>
+<article class="vcard">
+  <video controls preload="none" playsinline poster="img/2127881594161529178.jpg" src="videos/2127881594161529178.mp4"></video>
+  <div class="vbody">
+    <h3>Discussions: AI models debate your plan</h3>
+    <p class="vsub">Open a discussion and let models share ideas until they agree.</p>
+    <blockquote>Don’t know what to do next or want different AI perspectives without constantly copying and pasting? Just open a discussion in Halo and let your AI models debate your plan, share their ideas and work together until they reach an agreement.</blockquote>
+    <p class="vmeta">Dec 1, 2026 · 1:03 · <a href="https://x.com/i/status/2127881594161529178" target="_blank" rel="noopener">View post on X ↗</a></p>
+  </div>
+</article>
+<article class="vcard">
+  <video controls preload="none" playsinline poster="img/2127846389472272398.jpg" src="videos/2127846389472272398.mp4"></video>
+  <div class="vbody">
+    <h3>Halo picks the workflow</h3>
+    <p class="vsub">An agent harness that makes vibe coding easier without generating slop.</p>
+    <blockquote>I’m building Halo, an AI agent harness that makes vibe coding easier without generating slop.<br>Most vibe coders don’t know how to set up proper agentic workflows. Halo handles that for you by automatically choosing and running the best workflow for your goal.</blockquote>
+    <p class="vmeta">Dec 1, 2026 · 0:28 · <a href="https://x.com/i/status/2127846389472272398" target="_blank" rel="noopener">View post on X ↗</a></p>
+  </div>
+</article>
+<article class="vcard">
+  <video controls preload="none" playsinline poster="img/2127123593242792230.jpg" src="videos/2127123593242792230.mp4"></video>
+  <div class="vbody">
+    <h3>Halo desktop app</h3>
+    <p class="vsub">A look at the Halo app: home canvas, chat card and the &quot;How Halo works&quot; tour.</p>
+    <blockquote>@okkshitij Somthing like this</blockquote>
+    <p class="vmeta">Nov 29, 2026 · 1:28 · <a href="https://x.com/i/status/2127123593242792230" target="_blank" rel="noopener">View post on X ↗</a></p>
+  </div>
+</article>
+<article class="vcard">
+  <video controls preload="none" playsinline poster="img/2126773147043058162.jpg" src="videos/2126773147043058162.mp4"></video>
+  <div class="vbody">
+    <h3>One place for your AI chats</h3>
+    <p class="vsub">Chats, models and tools in one place, orchestrated autonomously.</p>
+    <blockquote>A lot of vibecoders lose track of their work because everything is scattered across different AI chats and tools.<br>That’s why I’m building Halo. One place for your AI chats, models and tools.<br>Better prompts, less engineering. Halo orchestrates AI agents and workflows autonomously.</blockquote>
+    <p class="vmeta">Nov 28, 2026 · 1:28 · <a href="https://x.com/i/status/2126773147043058162" target="_blank" rel="noopener">View post on X ↗</a></p>
+  </div>
+</article>
+  </div>
+
+  <h2 id="overlink-films" style="margin-top:64px">Overlink films</h2>
+  <p class="sec-lead">Two walkthroughs from my studio portfolio.</p>
+  <div class="vgrid">
+    <article class="vcard"><video controls preload="none" playsinline poster="img/overlink-intro.jpg" src="videos/overlink-intro.mp4"></video>
+      <div class="vbody"><h3>Overlink: introduction</h3><p class="vsub">3:11 · what Overlink is and how a task runs from chat to PC.</p></div></article>
+    <article class="vcard"><video controls preload="none" playsinline poster="img/overlink-app-tour.jpg" src="videos/overlink-app-tour.mp4"></video>
+      <div class="vbody"><h3>Overlink: app tour</h3><p class="vsub">2:47 · activity log, computers, approvals.</p></div></article>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+  <div>
+    <h2>About</h2>
+    <p>I’m Issa Alexandre Tagro, an AI-assisted project builder based in Esslingen am Neckar, Germany. <b>Halo</b> is my main project: a Windows desktop app I’m building a company around. I also ship related agent tooling, from local model runtimes in Python and C++ to automations for small businesses.</p>
+    <p>I care about agents that are checkable. Every action is visible, risky steps wait for a human, and “done” has to be proven. That’s the thread through Halo, Overlink and my client demos.</p>
+    <p>I’m open to junior AI-workflow roles and paid projects. I work in English and German.</p>
+  </div>
+  <ul class="facts">
+    <li><b>Based in</b>Esslingen am Neckar, Germany</li>
+    <li><b>Focus</b>Halo, AI agents, automations, local AI</li>
+    <li><b>Languages</b>English, German</li>
+    <li><b>Hackathon</b>CSEE × OpenAI “Make It Exist”, Munich, Dec 11–13, 2026</li>
+    <li><b>Also</b>Built Homing for the PayPal AI Hackathon</li>
+  </ul>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Contact &amp; links</h2>
+  <p class="sec-lead">The fastest way to reach me is email.</p>
+  <div class="contact-grid">
+    <a href="mailto:dretagro@gmail.com"><span>Email</span>dretagro@gmail.com</a>
+    <a href="https://x.com/1ambalance" target="_blank" rel="noopener"><span>X</span>@1ambalance</a>
+    <a href="https://github.com/useralx01" target="_blank" rel="noopener"><span>GitHub</span>useralx01</a>
+    <a href="https://www.linkedin.com/in/issa-tagro-8438a9297" target="_blank" rel="noopener"><span>LinkedIn</span>Issa Tagro</a>
+    <a href="https://useralx01.github.io/automation/" target="_blank" rel="noopener"><span>Automation portfolio</span>useralx01.github.io/automation</a>
+    <a href="https://useralx01.github.io/portfolio-new/" target="_blank" rel="noopener"><span>Studio portfolio</span>useralx01.github.io/portfolio-new</a>
+    <a href="https://www.overlinkapp.com" target="_blank" rel="noopener"><span>Overlink</span>overlinkapp.com</a>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Issa Alexandre Tagro · Esslingen am Neckar · No cookies, no tracking.</div></footer>
+</body>
+</html>
